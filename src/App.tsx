@@ -6,7 +6,6 @@ import {
   SkipForward,
   Heart,
   Search,
-  Music,
   Upload,
   Radio,
 } from 'lucide-react';
@@ -114,8 +113,7 @@ export default function App() {
       title: file.name.replace(/\.[^/.]+$/, ''),
       artist: 'My Device',
       album: 'Local MP3',
-      coverUrl:
-        'https://unsplash.com',
+      coverUrl: '/logo.jpg',
       audioUrl: URL.createObjectURL(file),
     }));
 
@@ -199,10 +197,14 @@ export default function App() {
       />
 
       <main className="flex-1 bg-gradient-to-b from-neutral-800 to-neutral-950 p-4 overflow-y-auto">
-        {/* Top Bar */}
+        {/* Top Bar with Custom Logo */}
         <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2 text-green-500 font-bold text-xl">
-            <Music className="w-6 h-6" />
+          <div className="flex items-center gap-2.5 text-white font-bold text-xl">
+            <img
+              src="/logo.jpg"
+              alt="Streamify Logo"
+              className="w-8 h-8 rounded-lg object-cover"
+            />
             <span>Streamify</span>
           </div>
           <button
@@ -274,8 +276,7 @@ export default function App() {
                       src={track.coverUrl}
                       alt={track.title}
                       onError={(e) => {
-                        e.currentTarget.src =
-                          'https://unsplash.com';
+                        e.currentTarget.src = '/logo.jpg';
                       }}
                       className="w-12 h-12 rounded object-cover shrink-0 bg-neutral-800"
                     />
@@ -343,8 +344,7 @@ export default function App() {
                 src={currentTrack.coverUrl}
                 alt={currentTrack.title}
                 onError={(e) => {
-                  e.currentTarget.src =
-                    'https://unsplash.com';
+                  e.currentTarget.src = '/logo.jpg';
                 }}
                 className="w-11 h-11 rounded object-cover shrink-0 bg-neutral-800"
               />
